@@ -24,6 +24,30 @@
           "value": "确定匹配数上界介于最大度上界和正则性阈值之间时的精确最大边数，从而求出原文整数规划所需的缺失参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The matching bound must lie strictly inside the interval. Deleting isolated vertices preserves the feasible edge counts, and factor-critical threshold witnesses have positive order.",
+        "correspondence": {
+          "conclusion": "The exact maximum is the product of the two bounds plus the excess of the matching bound over the degree and one additional edge.",
+          "correspondence": "Relabeling finite graphs preserves adjacency, degrees, matchings and edge counts. The greatest-element predicate gives both an attaining graph and an upper bound.",
+          "definitions": "Sections 2 and 4 define the triangle-free graph class, matching number, factor-criticality, and regularity threshold. The frozen Lean target encodes each definition on finite vertex sets.",
+          "hypotheses": "The degree is at least seven and the matching bound lies strictly between that degree and its regularity threshold. The two graph bounds are inclusive.",
+          "reviewer": "site-review-n-rubEeqXqtR1bSx-0L16SVKIcUHG1b2NpZxDvIMH3A",
+          "scope": "The authors posed this numbered edge-count conjecture explicitly. Their Conjecture 6.4 formulates an extension to the full parameter domain, and Conjecture 6.5 concerns the threshold itself.",
+          "source_statement": "The registered proposition is Conjecture 6.1 on page 17 of version one of the preprint, as stated after the paper introduces Model 1."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source definitions are in Section 2 and Definition 4.2. Proposition 4.3 guarantees the threshold exists, and Vizing’s theorem bounds the extremal set.",
+        "domains": "Both bounds range over natural numbers, and the graphs are finite, simple and undirected. The threshold is used in the source domain where the degree is at least two.",
+        "evidence": {
+          "audit_sha256": "7b10314b886c796e088432fdf46c96608337f27cadfb162483b73652c15d6aec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fc22ca22bd6a7a6af67adf51f1392b01454f9b4339343587bbff08a648463b3"
+        },
+        "nonvacuity": "Lemma 4.7 gives threshold ten for degree eight, admitting matching bound nine. Proposition 4.3 supplies regularity witnesses. A single edge is a feasible graph for the extremal problem.",
+        "preparer": "site-publication-d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
+        "reviewer": "site-review-n-rubEeqXqtR1bSx-0L16SVKIcUHG1b2NpZxDvIMH3A",
+        "source_sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a",
+        "target_digest": "225cdaf947453158bc0d3c83e7967ff39cedaefb5f0b53842bdc1ed856233fc8"
+      },
       "source": {
         "authors": [
           "Milad Ahanjideh",
@@ -36,7 +60,7 @@
         "revision": "d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
         "sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "225cdaf947453158bc0d3c83e7967ff39cedaefb5f0b53842bdc1ed856233fc8"
     }
   }
