@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-010037-9780-MaximumTriangleFreeEdgesBelowRegularityThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal M$ be the class of finite simple undirected graphs with no triangle. For positive integers $d$ and $i$, let $f_{\\mathcal M}(d,i)$ be the maximum number of edges of a graph $G\\in\\mathcal M$ with maximum degree at most $d$ and matching number at most $i$.\n\nAhanjideh, Ekim and Yıldız conjecture that for every pair of natural numbers $d,i$ with $7\\le d<i<Z(d)$,\n$$\nf_{\\mathcal M}(d,i)=di+i-d+1.\n$$",
+          "title": "Maximum edge count of triangle-free graphs below the regularity threshold",
+          "value": "Determine the exact edge maximum in the range between the degree bound and the regularity threshold, supplying the missing values used as inputs to the paper's integer program."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal M$ 为所有不含三角形的有限无向简单图组成的类。对正整数 $d$ 和 $i$，令 $f_{\\mathcal M}(d,i)$ 为满足最大度至多为 $d$、匹配数至多为 $i$ 的图 $G\\in\\mathcal M$ 所能达到的最大边数。\n\nAhanjideh、Ekim 和 Yıldız 猜想，对每一对满足 $7\\le d<i<Z(d)$ 的自然数 $d,i$，都有\n$$\nf_{\\mathcal M}(d,i)=di+i-d+1.\n$$",
+          "title": "正则性阈值以下无三角形图的最大边数",
+          "value": "确定匹配数上界介于最大度上界和正则性阈值之间时的精确最大边数，从而求出原文整数规划所需的缺失参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milad Ahanjideh",
+          "Tınaz Ekim",
+          "Mehmet Akif Yıldız"
+        ],
+        "locator": "Conjecture 6.1 on page 17 of version 1 of the preprint. Section 2 on pages 3 and 4 and Definition 4.2 on page 8 specify the graph parameters and threshold.",
+        "path": "README.md",
+        "prior_credit": "Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız posed the conjecture in their 2022 preprint and established the extremal formula in other ranges in Theorem 5.1.",
+        "revision": "d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
+        "sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a"
+      },
+      "state": "preparing",
+      "target_digest": "225cdaf947453158bc0d3c83e7967ff39cedaefb5f0b53842bdc1ed856233fc8"
+    }
+  }
 }
