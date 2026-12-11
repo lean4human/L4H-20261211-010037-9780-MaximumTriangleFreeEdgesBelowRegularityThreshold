@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal M$ be the class of finite simple undirected graphs with no triangle.",
+      "id": "finite-triangle-free-graphs",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matching number $\\nu(G)$ is the largest number of edges in a set of pairwise vertex-disjoint edges.",
+      "id": "matching-number",
+      "lean_fragment": "  let matchingNumber := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    sSup {k : ℕ | ∃ M : Finset (Sym2 (Fin n)),\n      M.card = k ∧\n      (∀ e ∈ M, e ∈ G.edgeSet) ∧\n      (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty graph is factor-critical if deleting any single vertex leaves a perfect matching, meaning a matching covering all remaining vertices.",
+      "id": "factor-criticality",
+      "lean_fragment": "  let factorCritical := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    0 < n ∧\n      ∀ v : Fin n, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph, M.IsPerfectMatching",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\ge 2$, let $Z(d)$ be the smallest matching number $\\nu(H)$ of a triangle-free factor-critical graph $H$ that is $d$-regular if $d$ is even and almost $d$-regular if $d$ is odd. In the regular case every vertex has degree $d$. In the almost regular case one vertex has degree $d-1$ and every other vertex has degree $d$.",
+      "id": "regularity-threshold",
+      "lean_fragment": "  let z := fun d : ℕ =>\n    sInf {k : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree 3 ∧ factorCritical n G ∧ matchingNumber n G = k ∧\n        ((Even d ∧ (∀ v : Fin n, degree n G v = d)) ∨\n          (Odd d ∧ (∃ w : Fin n, degree n G w = d - 1 ∧\n            ∀ v : Fin n, v ≠ w → degree n G v = d)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $d$ and $i$, let $f_{\\mathcal M}(d,i)$ be the maximum number of edges of a graph $G\\in\\mathcal M$ with maximum degree at most $d$ and matching number at most $i$.",
+      "id": "admissible-edge-counts",
+      "lean_fragment": "  let edgeCounts := fun (d i : ℕ) =>\n    {k : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree 3 ∧ (∀ v : Fin n, degree n G v ≤ d) ∧\n        matchingNumber n G ≤ i ∧ Nat.card G.edgeSet = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ahanjideh, Ekim and Yıldız conjecture that for every pair of natural numbers $d,i$ with $7\\le d<i<Z(d)$,",
+      "id": "quantified-interval",
+      "lean_fragment": "  ∀ d i : ℕ, 7 ≤ d → d < i → i < z d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_{\\mathcal M}(d,i)=di+i-d+1.\n$$",
+      "id": "exact-maximum",
+      "lean_fragment": "    IsGreatest (edgeCounts d i) (d * i + (i - d) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the proposed maximum for all degrees and matching bounds in the prescribed interval, including attainment and an upper bound over all feasible graphs.",
+      "credit": "Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız posed Conjecture 6.1 in their 2022 preprint. Their Theorem 5.1 establishes the edge count in other ranges.",
+      "motivation": "When the matching bound lies strictly between the degree bound and the regularity threshold, the exact edge maximum supplies missing values for the paper’s integer program.",
+      "statement": "Let $\\mathcal M$ be the class of finite simple undirected graphs with no triangle. For positive integers $d$ and $i$, let $f_{\\mathcal M}(d,i)$ be the maximum number of edges of a graph $G\\in\\mathcal M$ with maximum degree at most $d$ and matching number at most $i$.\n\nAhanjideh, Ekim and Yıldız conjecture that for every pair of natural numbers $d,i$ with $7\\le d<i<Z(d)$,\n$$\nf_{\\mathcal M}(d,i)=di+i-d+1.\n$$",
+      "title": "Maximum edge count of triangle-free graphs below the regularity threshold"
+    },
+    "zh": {
+      "contribution": "Lean 目标按原文量化度数和匹配数上界，要求区间内每对参数的猜想边数可取到，并且约束内所有图的边数都至多为该值。",
+      "credit": "Milad Ahanjideh、Tınaz Ekim 和 Mehmet Akif Yıldız 在二零二二年的预印本提出猜想 6.1，并在定理 5.1 证明其他参数范围的最大边数公式。",
+      "motivation": "求出匹配数上界严格介于最大度上界与正则性阈值之间时的精确最大边数，可补齐原论文整数规划的输入。",
+      "statement": "设 $\\mathcal M$ 为所有不含三角形的有限无向简单图组成的类。对正整数 $d$ 和 $i$，令 $f_{\\mathcal M}(d,i)$ 为满足最大度至多为 $d$、匹配数至多为 $i$ 的图 $G\\in\\mathcal M$ 所能达到的最大边数。\n\nAhanjideh、Ekim 和 Yıldız 猜想，对每一对满足 $7\\le d<i<Z(d)$ 的自然数 $d,i$，都有\n$$\nf_{\\mathcal M}(d,i)=di+i-d+1.\n$$",
+      "title": "正则性阈值以下无三角形图的最大边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-010037-9780-MaximumTriangleFreeEdgesBelowRegularityThreshold",
+  "review_scope": {
+    "boundary_cases": "The matching bound must lie strictly inside the interval. Deleting isolated vertices preserves the feasible edge counts, and factor-critical threshold witnesses have positive order.",
+    "correspondence": {
+      "conclusion": "The exact maximum is the product of the two bounds plus the excess of the matching bound over the degree and one additional edge.",
+      "correspondence": "Relabeling finite graphs preserves adjacency, degrees, matchings and edge counts. The greatest-element predicate gives both an attaining graph and an upper bound.",
+      "definitions": "Sections 2 and 4 define the triangle-free graph class, matching number, factor-criticality, and regularity threshold. The frozen Lean target encodes each definition on finite vertex sets.",
+      "hypotheses": "The degree is at least seven and the matching bound lies strictly between that degree and its regularity threshold. The two graph bounds are inclusive.",
+      "reviewer": "site-review-n-rubEeqXqtR1bSx-0L16SVKIcUHG1b2NpZxDvIMH3A",
+      "scope": "The authors posed this numbered edge-count conjecture explicitly. Their Conjecture 6.4 formulates an extension to the full parameter domain, and Conjecture 6.5 concerns the threshold itself.",
+      "source_statement": "The registered proposition is Conjecture 6.1 on page 17 of version one of the preprint, as stated after the paper introduces Model 1."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source definitions are in Section 2 and Definition 4.2. Proposition 4.3 guarantees the threshold exists, and Vizing’s theorem bounds the extremal set.",
+    "domains": "Both bounds range over natural numbers, and the graphs are finite, simple and undirected. The threshold is used in the source domain where the degree is at least two.",
+    "nonvacuity": "Lemma 4.7 gives threshold ten for degree eight, admitting matching bound nine. Proposition 4.3 supplies regularity witnesses. A single edge is a feasible graph for the extremal problem.",
+    "preparer": "site-publication-d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
+    "reviewer": "site-review-n-rubEeqXqtR1bSx-0L16SVKIcUHG1b2NpZxDvIMH3A",
+    "source_sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a",
+    "target_digest": "225cdaf947453158bc0d3c83e7967ff39cedaefb5f0b53842bdc1ed856233fc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Milad Ahanjideh",
+      "Tınaz Ekim",
+      "Mehmet Akif Yıldız"
+    ],
+    "locator": "Conjecture 6.1 on page 17 of version 1 of the preprint. Section 2 on pages 3 and 4 and Definition 4.2 on page 8 specify the graph parameters and threshold.",
+    "path": "README.md",
+    "prior_credit": "Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız posed the conjecture in their 2022 preprint and established the extremal formula in other ranges in Theorem 5.1.",
+    "revision": "d0b666eb15e06c8bc64ec4ba3afeb349f7c4b98c",
+    "sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a"
+  },
+  "source_digest": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a",
+  "sources": {
+    "README.md": {
+      "sha256": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let degree := fun (n : ℕ) (G : SimpleGraph (Fin n)) (v : Fin n) =>\n    Nat.card (G.neighborSet v)\n  let matchingNumber := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    sSup {k : ℕ | ∃ M : Finset (Sym2 (Fin n)),\n      M.card = k ∧\n      (∀ e ∈ M, e ∈ G.edgeSet) ∧\n      (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset)}\n  let factorCritical := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    0 < n ∧\n      ∀ v : Fin n, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph, M.IsPerfectMatching\n  let z := fun d : ℕ =>\n    sInf {k : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree 3 ∧ factorCritical n G ∧ matchingNumber n G = k ∧\n        ((Even d ∧ (∀ v : Fin n, degree n G v = d)) ∨\n          (Odd d ∧ (∃ w : Fin n, degree n G w = d - 1 ∧\n            ∀ v : Fin n, v ≠ w → degree n G v = d)))}\n  let edgeCounts := fun (d i : ℕ) =>\n    {k : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree 3 ∧ (∀ v : Fin n, degree n G v ≤ d) ∧\n        matchingNumber n G ≤ i ∧ Nat.card G.edgeSet = k}\n  ∀ d i : ℕ, 7 ≤ d → d < i → i < z d →\n    IsGreatest (edgeCounts d i) (d * i + (i - d) + 1)\n",
+    "state": "preparing",
+    "target_digest": "225cdaf947453158bc0d3c83e7967ff39cedaefb5f0b53842bdc1ed856233fc8"
+  },
+  "target_id": "proposition"
+}
