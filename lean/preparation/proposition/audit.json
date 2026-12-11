@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Removing isolated vertices preserves all edge and matching counts. The zero edge count also has a representative given by the empty graph.",
+      "clause": "finite-triangle-free-graphs",
+      "conclusion": "Taking all graphs on finite ordinal carriers represents every finite triangle-free simple graph after relabeling its vertices.",
+      "definitions": "A simple graph has symmetric adjacency and no loops. A clique on three vertices is precisely a triangle in such a graph.",
+      "dependencies": "The finite vertex carriers, simple graph axioms and clique predicate are provided by Mathlib.",
+      "hypotheses": "The 3-clique exclusion applies both to the graphs whose edges are counted and to graphs witnessing the regularity threshold.",
+      "nonvacuity": "The single-edge graph is triangle-free and satisfies both positive bounds in the conjectured range.",
+      "quantifiers": "The existential graph witnesses range over every natural order and every simple graph on the corresponding finite vertex set.",
+      "scope_and_credit": "Section 2 on pages 3 and 4 of the 2022 preprint establishes the graph conventions used in the authors’ Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching is allowed and supplies size zero, including when the graph has no edges.",
+      "clause": "matching-number",
+      "conclusion": "The natural supremum of these realized sizes gives the largest cardinality of a matching in the graph.",
+      "definitions": "The finite set contains unordered edges of the graph. Distinct edges in the set have disjoint endpoint sets.",
+      "dependencies": "The endpoint set of an unordered pair and the order on the natural numbers supply the matching and supremum constructions.",
+      "hypotheses": "An edge must belong to the graph edge set, which guarantees it has two distinct endpoints.",
+      "nonvacuity": "The empty finite set witnesses a size for every graph, and the set of sizes is bounded by the finite edge count.",
+      "quantifiers": "For each graph, the size parameter ranges over all natural numbers realized by a finite set of edges in the graph.",
+      "scope_and_credit": "The matching definition comes from Section 2 on page 3 and governs both the extremal problem and the threshold in Definition 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex graph satisfies the deletion condition by the empty matching, and its degree cannot meet the regularity conditions at degree at least two.",
+      "clause": "factor-criticality",
+      "conclusion": "The Lean witness certifies exactly the deletion property required of each candidate for the regularity threshold.",
+      "definitions": "Induction on the vertex complement deletes exactly the chosen vertex. A perfect matching covers each remaining vertex.",
+      "dependencies": "The induced graph construction and the perfect matching predicate are supplied by Mathlib.",
+      "hypotheses": "The positive order requirement matches the odd-order convention stated alongside factor-criticality on page 4.",
+      "nonvacuity": "The graphs in Proposition 4.3 supply factor-critical witnesses with the degrees required in Definition 4.2.",
+      "quantifiers": "For every vertex of the nonempty graph there exists a perfect matching in the graph induced on the complement of that vertex.",
+      "scope_and_credit": "The criterion is stated in Section 2 on page 4 and used in the three authors’ Definition 4.2 on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the degrees used here the deficient vertex is uniquely determined by its lower degree. The nonempty order requirement rules out an empty regular witness.",
+      "clause": "regularity-threshold",
+      "conclusion": "The natural infimum is the smallest matching number among admissible graphs, and the equality in the set definition records each witness’s actual matching number.",
+      "definitions": "For even degree all neighbor counts equal the degree parameter. For odd degree one vertex has degree one less and every other vertex has the full degree.",
+      "dependencies": "The Lean definition uses the shared matching-number and factor-criticality definitions. The existence assertion in the paper justifies reading the infimum as a minimum.",
+      "hypotheses": "The source defines the threshold from degree two onward. The outer bound of seven ensures every use of the total Lean definition lies in this domain.",
+      "nonvacuity": "Proposition 4.3 gives an admissible graph for every degree at least two, so the set of candidate matching numbers is nonempty.",
+      "quantifiers": "For a given natural degree, the candidate matching numbers range over all finite triangle-free factor-critical graphs satisfying the appropriate parity branch.",
+      "scope_and_credit": "Definition 4.2 and Proposition 4.3 on page 8 give the threshold and its existence. Conjecture 6.5 separately asks for its value at some odd degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing isolated vertices and an empty carrier preserves the extreme value because removing isolated vertices preserves feasible edge and matching counts.",
+      "clause": "admissible-edge-counts",
+      "conclusion": "The admissible set contains exactly the edge counts over which the source extremal function takes its maximum.",
+      "definitions": "A vertex degree is the number of neighbors. The cardinality of the graph edge set counts each unordered edge once.",
+      "dependencies": "The edge count uses the same triangle-free and matching predicates as the rest of the target, and the source’s Vizing argument explains the finite bound.",
+      "hypotheses": "Every vertex degree is at most the degree bound, and the matching number is at most the other bound. Both inequalities allow equality.",
+      "nonvacuity": "A single edge is feasible in the conjectured range. Section 2 bounds all candidate edge counts by multiplying the degree bound plus one by the matching bound.",
+      "quantifiers": "For each pair of natural bounds, a number belongs to the candidate edge counts when some finite graph in the class realizes it.",
+      "scope_and_credit": "Section 2 on pages 3 and 4 defines the constrained extremal function for a graph class. The chosen class consists of triangle-free graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both equalities at the ends of the matching interval are outside the conjecture. The paper treats the left endpoint in Theorem 3.4 and the right in Theorem 4.8.",
+      "clause": "quantified-interval",
+      "conclusion": "Every pair satisfying the three comparisons must obey the same asserted maximum-edge formula.",
+      "definitions": "The regularity threshold used in the upper comparison is the minimum specified in Definition 4.2.",
+      "dependencies": "Lemma 4.7 supplies the concrete example of a nonempty interval, and Proposition 4.3 gives existence for the threshold throughout the quantified range.",
+      "hypotheses": "The degree is at least seven, the matching bound is strictly greater than the degree, and it is strictly less than the threshold.",
+      "nonvacuity": "By Lemma 4.7 the threshold for degree eight is ten. A matching bound of nine lies in the strict interval.",
+      "quantifiers": "The conjecture universally quantifies both natural parameters, with the matching bound allowed to vary for each degree bound.",
+      "scope_and_credit": "Conjecture 6.1 on page 17 states the interval for both even and odd degrees. The authors express the same matching-bound variable first as m and then as i.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula uses the strict interval of Conjecture 6.1. The paper gives the values at the two endpoints under separate results.",
+      "clause": "exact-maximum",
+      "conclusion": "The greatest count is the product of the bounds plus their positive difference, with the matching bound first in that difference, plus one.",
+      "definitions": "Being the greatest member of the set of feasible edge counts includes both membership and an upper bound for every member.",
+      "dependencies": "The greatest-element predicate uses the actual feasible set. Theorem 5.1 and Theorem 4.8 provide values in their stated ranges and are background for this target.",
+      "hypotheses": "The strict comparison between the degree and the matching bound ensures that the natural difference agrees with ordinary subtraction in the source formula.",
+      "nonvacuity": "The candidate set is nonempty and bounded by Section 2. The claimed count still requires an attainment witness and a universal upper bound.",
+      "quantifiers": "For each admissible pair of bounds there is a graph attaining the claimed number, and every feasible graph has at most that many edges.",
+      "scope_and_credit": "The exact edge-count formula is Conjecture 6.1 of Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız in the 2022 preprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fc22ca22bd6a7a6af67adf51f1392b01454f9b4339343587bbff08a648463b3",
+  "repository": "lean4human/L4H-20261211-010037-9780-MaximumTriangleFreeEdgesBelowRegularityThreshold",
+  "reviewer_operation": "site-review-n-rubEeqXqtR1bSx-0L16SVKIcUHG1b2NpZxDvIMH3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire numbered conjecture on page 17 is represented, including the two universal natural parameters, the degree cutoff, both strict boundaries, and the exact proposed edge count. The source definitions on pages 3 and 4 and in Definition 4.2 on page 8 identify the two graph classes and both numerical parameters. The greatest-element statement carries both obligations in the equality, namely a feasible attainment witness and a universal bound. The recorded origin, Theorem 5.1 background and the distinct threshold conjecture agree with the paper’s own attribution and range.",
+  "source_digest": "a536bb13d88e0d974ad99fdb3e60282bf75884d1ec8758fbd37889832e92d84a",
+  "target_id": "proposition"
+}
